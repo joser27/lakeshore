@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://d1bg4f8qedbfs"]
+
+[ext_resource type="ArrayMesh" uid="uid://det4yvcfp4rbp" path="res://assets/models/props/assets/10227_Folding_Chair_metal_v2_Iterations-2.obj" id="1_mesh"]
+[ext_resource type="Texture2D" uid="uid://cxabnquo1a3vw" path="res://assets/models/props/assets/10227_Folding_Chair_metal_v2_Diffuse.jpg" id="2_diffuse"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chair"]
+albedo_texture = ExtResource("2_diffuse")
+metallic = 0.55
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chair"]
+size = Vector3(91.78127, 75.83, 62.99695)
+
+[node name="Chair" type="Node3D" unique_id=928983308]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=845684958]
+transform = Transform3D(2, 0, 0, 0, -8.742278e-08, 2, 0, -2, -8.742278e-08, 0, 0, 0)
+mesh = ExtResource("1_mesh")
+surface_material_override/0 = SubResource("StandardMaterial3D_chair")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=153205191]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+metadata/surface = "metal"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=872725805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.877915, -5.1606536, 45.67358)
+shape = SubResource("BoxShape3D_chair")

@@ -1,0 +1,66 @@
+[gd_scene load_steps=4 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.18, 0.19, 0.21, 1)
+metallic = 0.7
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_burner"]
+albedo_color = Color(0.12, 0.12, 0.13, 1)
+metallic = 0.85
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_knob"]
+albedo_color = Color(0.75, 0.72, 0.68, 1)
+roughness = 0.5
+
+[node name="Stove" type="Node3D"]
+
+[node name="Body" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+use_collision = true
+size = Vector3(0.42, 0.36, 0.42)
+material = SubResource("StandardMaterial3D_body")
+
+[node name="Top" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0)
+size = Vector3(0.44, 0.02, 0.44)
+material = SubResource("StandardMaterial3D_body")
+
+[node name="Burner" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39, 0)
+radius = 0.11
+height = 0.02
+material = SubResource("StandardMaterial3D_burner")
+
+[node name="Legs" type="Node3D" parent="."]
+
+[node name="LegFL" type="CSGCylinder3D" parent="Legs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0.04, 0.16)
+radius = 0.015
+height = 0.08
+material = SubResource("StandardMaterial3D_body")
+
+[node name="LegFR" type="CSGCylinder3D" parent="Legs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0.04, 0.16)
+radius = 0.015
+height = 0.08
+material = SubResource("StandardMaterial3D_body")
+
+[node name="LegBL" type="CSGCylinder3D" parent="Legs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0.04, -0.16)
+radius = 0.015
+height = 0.08
+material = SubResource("StandardMaterial3D_body")
+
+[node name="LegBR" type="CSGCylinder3D" parent="Legs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0.04, -0.16)
+radius = 0.015
+height = 0.08
+material = SubResource("StandardMaterial3D_body")
+
+[node name="Knob" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0.22, 0.22)
+radius = 0.025
+height = 0.02
+material = SubResource("StandardMaterial3D_knob")

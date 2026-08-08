@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/props/indoors_zone.gd" id="1_indoors"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_indoors"]
+size = Vector3(7.5, 4.0, 7.5)
+
+[node name="Indoors" type="Area3D"]
+collision_layer = 32
+collision_mask = 2
+monitoring = true
+monitorable = false
+script = ExtResource("1_indoors")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_indoors")

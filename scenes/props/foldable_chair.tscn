@@ -1,0 +1,48 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_frame"]
+albedo_color = Color(0.55, 0.55, 0.52, 1)
+metallic = 0.75
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_seat"]
+albedo_color = Color(0.2, 0.28, 0.35, 1)
+roughness = 0.8
+
+[node name="FoldableChair" type="Node3D"]
+
+[node name="Seat" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+use_collision = true
+size = Vector3(0.45, 0.03, 0.4)
+material = SubResource("StandardMaterial3D_seat")
+
+[node name="Back" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0.72, -0.18)
+size = Vector3(0.45, 0.5, 0.025)
+material = SubResource("StandardMaterial3D_seat")
+
+[node name="LegFL" type="CSGBox3D" parent="."]
+transform = Transform3D(0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0, 0, 1, -0.18, 0.21, 0.15)
+size = Vector3(0.025, 0.45, 0.025)
+material = SubResource("StandardMaterial3D_frame")
+
+[node name="LegFR" type="CSGBox3D" parent="."]
+transform = Transform3D(0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0, 0, 1, 0.18, 0.21, 0.15)
+size = Vector3(0.025, 0.45, 0.025)
+material = SubResource("StandardMaterial3D_frame")
+
+[node name="LegBL" type="CSGBox3D" parent="."]
+transform = Transform3D(0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0, 0, 1, -0.18, 0.21, -0.15)
+size = Vector3(0.025, 0.45, 0.025)
+material = SubResource("StandardMaterial3D_frame")
+
+[node name="LegBR" type="CSGBox3D" parent="."]
+transform = Transform3D(0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0, 0, 1, 0.18, 0.21, -0.15)
+size = Vector3(0.025, 0.45, 0.025)
+material = SubResource("StandardMaterial3D_frame")
+
+[node name="CrossBar" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+size = Vector3(0.4, 0.02, 0.02)
+material = SubResource("StandardMaterial3D_frame")

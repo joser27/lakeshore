@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fillet"]
+albedo_color = Color(0.88, 0.72, 0.62, 1)
+roughness = 0.55
+
+[node name="FishFillet" type="Node3D"]
+
+[node name="Fillet" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008, 0)
+size = Vector3(0.2, 0.016, 0.08)
+material = SubResource("StandardMaterial3D_fillet")
+
+[node name="Taper" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.006, 0)
+size = Vector3(0.04, 0.012, 0.05)
+material = SubResource("StandardMaterial3D_fillet")

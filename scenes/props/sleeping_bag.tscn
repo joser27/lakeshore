@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bag"]
+albedo_color = Color(0.22, 0.32, 0.28, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lining"]
+albedo_color = Color(0.55, 0.42, 0.28, 1)
+roughness = 0.8
+
+[node name="SleepingBag" type="Node3D"]
+
+[node name="Bag" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+use_collision = true
+size = Vector3(0.7, 0.12, 1.9)
+material = SubResource("StandardMaterial3D_bag")
+
+[node name="Hood" type="CSGSphere3D" parent="."]
+transform = Transform3D(1.1, 0, 0, 0, 0.7, 0, 0, 0, 0.9, 0, 0.1, -0.85)
+radius = 0.22
+material = SubResource("StandardMaterial3D_bag")
+
+[node name="Lining" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, -0.15)
+size = Vector3(0.55, 0.04, 1.2)
+material = SubResource("StandardMaterial3D_lining")

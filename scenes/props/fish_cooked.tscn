@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cooked"]
+albedo_color = Color(0.55, 0.32, 0.14, 1)
+roughness = 0.7
+
+[node name="FishCooked" type="Node3D"]
+
+[node name="Body" type="CSGSphere3D" parent="."]
+transform = Transform3D(1.6, 0, 0, 0, 0.4, 0, 0, 0, 0.65, 0, 0.025, 0)
+radius = 0.08
+material = SubResource("StandardMaterial3D_cooked")
+
+[node name="Tail" type="CSGBox3D" parent="."]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -0.14, 0.025, 0)
+size = Vector3(0.05, 0.06, 0.015)
+material = SubResource("StandardMaterial3D_cooked")

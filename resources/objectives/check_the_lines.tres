@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ObjectiveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/objective_data.gd" id="1_objective"]
+
+[resource]
+script = ExtResource("1_objective")
+id = "check_the_lines"
+title = "Check the tip-ups on the lake"
+description = "Three lines are set out on the ice. Reel them in before the storm closes."
+required_count = 3
+hidden = false
+unlocks = PackedStringArray()

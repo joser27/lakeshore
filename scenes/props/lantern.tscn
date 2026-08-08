@@ -1,0 +1,79 @@
+[gd_scene load_steps=4 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_metal"]
+albedo_color = Color(0.45, 0.4, 0.32, 1)
+metallic = 0.8
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glass"]
+albedo_color = Color(1, 0.85, 0.55, 1)
+emission_enabled = true
+emission = Color(1, 0.75, 0.4, 1)
+emission_energy_multiplier = 2.0
+roughness = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_base"]
+albedo_color = Color(0.25, 0.22, 0.18, 1)
+metallic = 0.6
+roughness = 0.5
+
+[node name="Lantern" type="Node3D"]
+
+[node name="Base" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+radius = 0.06
+height = 0.05
+material = SubResource("StandardMaterial3D_base")
+
+[node name="Body" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+radius = 0.055
+height = 0.18
+material = SubResource("StandardMaterial3D_glass")
+
+[node name="BarN" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0.055)
+size = Vector3(0.008, 0.18, 0.008)
+material = SubResource("StandardMaterial3D_metal")
+
+[node name="BarS" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, -0.055)
+size = Vector3(0.008, 0.18, 0.008)
+material = SubResource("StandardMaterial3D_metal")
+
+[node name="BarE" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.055, 0.14, 0)
+size = Vector3(0.008, 0.18, 0.008)
+material = SubResource("StandardMaterial3D_metal")
+
+[node name="BarW" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.055, 0.14, 0)
+size = Vector3(0.008, 0.18, 0.008)
+material = SubResource("StandardMaterial3D_metal")
+
+[node name="Top" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0)
+radius = 0.07
+height = 0.04
+material = SubResource("StandardMaterial3D_metal")
+
+[node name="Cap" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+radius = 0.04
+height = 0.04
+material = SubResource("StandardMaterial3D_metal")
+
+[node name="Handle" type="CSGTorus3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.36, 0)
+inner_radius = 0.04
+outer_radius = 0.055
+material = SubResource("StandardMaterial3D_metal")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 1.6
+light_indirect_energy = 0.8
+omni_range = 6.0
+omni_attenuation = 1.2
+shadow_enabled = true

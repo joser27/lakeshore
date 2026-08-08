@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/door_interactable.gd" id="1_door"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
+albedo_color = Color(0.278431, 0.203922, 0.145098, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door"]
+size = Vector3(1.15, 2.15, 0.24)
+
+[node name="Door" type="Node3D"]
+
+[node name="Hinge" type="Node3D" parent="."]
+
+[node name="Leaf" type="CSGBox3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.575, 1.075, 0)
+use_collision = true
+size = Vector3(1.15, 2.15, 0.08)
+material = SubResource("StandardMaterial3D_wood")
+
+[node name="DoorInteractable" type="Area3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.575, 1.075, 0)
+script = ExtResource("1_door")
+display_name = "Door"
+pivot_path = NodePath("..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hinge/DoorInteractable"]
+shape = SubResource("BoxShape3D_door")

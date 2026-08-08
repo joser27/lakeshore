@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/note_interactable.gd" id="1_note"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paper"]
+albedo_color = Color(0.870588, 0.847059, 0.780392, 1)
+roughness = 1.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_note"]
+size = Vector3(0.34, 0.44, 0.14)
+
+[node name="ReadableNote" type="Node3D"]
+
+[node name="Paper" type="CSGBox3D" parent="."]
+size = Vector3(0.3, 0.4, 0.006)
+material = SubResource("StandardMaterial3D_paper")
+
+[node name="NoteInteractable" type="Area3D" parent="."]
+script = ExtResource("1_note")
+display_name = "Note"
+title = "Note"
+body = "Write the note text here."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NoteInteractable"]
+shape = SubResource("BoxShape3D_note")

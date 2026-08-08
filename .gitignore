@@ -1,0 +1,22 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Godot export artifacts
+export_presets.cfg
+/builds/
+/exports/
+*.pck
+*.zip
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.blend1
+*.blend2
+
+# Local-only overrides (per-machine settings, not shared)
+override.cfg
+/local/

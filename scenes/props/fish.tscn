@@ -1,0 +1,32 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.55, 0.62, 0.68, 1)
+metallic = 0.15
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fin"]
+albedo_color = Color(0.42, 0.48, 0.55, 1)
+roughness = 0.45
+
+[node name="Fish" type="Node3D"]
+
+[node name="Body" type="CSGSphere3D" parent="."]
+transform = Transform3D(1.8, 0, 0, 0, 0.55, 0, 0, 0, 0.7, 0, 0.04, 0)
+radius = 0.08
+material = SubResource("StandardMaterial3D_body")
+
+[node name="Tail" type="CSGBox3D" parent="."]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -0.16, 0.04, 0)
+size = Vector3(0.06, 0.08, 0.02)
+material = SubResource("StandardMaterial3D_fin")
+
+[node name="Dorsal" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.1, 0)
+size = Vector3(0.1, 0.05, 0.01)
+material = SubResource("StandardMaterial3D_fin")
+
+[node name="Eye" type="CSGSphere3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.05, 0.04)
+radius = 0.01
+material = SubResource("StandardMaterial3D_fin")
