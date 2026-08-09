@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cork"]
+albedo_color = Color(0.55, 0.38, 0.22, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_blank"]
+albedo_color = Color(0.22, 0.28, 0.2, 1)
+roughness = 0.55
+
+[node name="FishingRodHeld" type="Node3D"]
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 0.06, -0.04, 0.1)
+
+[node name="Handle" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0.06)
+radius = 0.016
+height = 0.22
+material = SubResource("StandardMaterial3D_cork")
+
+[node name="Blank" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.12, 0.993, 0, -0.993, 0.12, 0, 0.15, -0.35)
+radius = 0.007
+height = 0.85
+material = SubResource("StandardMaterial3D_blank")
+
+[node name="Reel" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.03, 0.02, 0)
+radius = 0.032
+height = 0.024
+material = SubResource("StandardMaterial3D_blank")

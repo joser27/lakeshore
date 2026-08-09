@@ -84,6 +84,10 @@ func _on_hold_progress(value: float) -> void:
 # --- Narrative ---
 
 func _on_subtitle(text: String, duration: float) -> void:
+	if text.is_empty() or duration <= 0.0:
+		subtitle_label.visible = false
+		_subtitle_timer = 0.0
+		return
 	if not Settings.subtitles_enabled:
 		return
 	subtitle_label.text = text
@@ -92,6 +96,10 @@ func _on_subtitle(text: String, duration: float) -> void:
 
 
 func _on_hint(text: String, duration: float) -> void:
+	if text.is_empty() or duration <= 0.0:
+		hint_label.visible = false
+		_hint_timer = 0.0
+		return
 	hint_label.text = text
 	hint_label.visible = true
 	_hint_timer = duration

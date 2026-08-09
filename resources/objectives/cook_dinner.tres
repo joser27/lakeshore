@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ObjectiveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/objective_data.gd" id="1_objective"]
+
+[resource]
+script = ExtResource("1_objective")
+id = "cook_dinner"
+title = "Cook dinner"
+description = "Fry the lake fish on the stove, then eat it from your hand. Warm food buys you time while the storm owns the roads."
+required_count = 1
+hidden = false
+unlocks = PackedStringArray("weather_the_storm")
+intro_hint = "Fry the fish on the stove — then eat it from your hand."
+intro_hint_duration = 4.5

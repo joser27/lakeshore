@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="1_item"]
+[ext_resource type="PackedScene" path="res://scenes/props/lake_fish_held.tscn" id="2_held"]
+[ext_resource type="PackedScene" path="res://scenes/props/lake_fish.tscn" id="3_pickup"]
+
+[resource]
+script = ExtResource("1_item")
+id = "lake_fish"
+display_name = "Lake Fish"
+description = "A dark lake fish. Cold flesh. Dinner, if you can keep it down."
+world_scene = ExtResource("2_held")
+held_in_hand = true
+hold_hand = "left"
+droppable = true
+pickup_scene = ExtResource("3_pickup")
+stackable = false
+max_stack = 1
+key_item = false
+pickup_subtitle = "Fish. Actual fish. Hell of a night for it."

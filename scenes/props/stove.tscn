@@ -1,4 +1,7 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/furnace_interactable.gd" id="1_furnace"]
+[ext_resource type="Script" path="res://scripts/interaction/cook_fish_interactable.gd" id="2_cook"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
 albedo_color = Color(0.18, 0.19, 0.21, 1)
@@ -13,6 +16,9 @@ roughness = 0.35
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_knob"]
 albedo_color = Color(0.75, 0.72, 0.68, 1)
 roughness = 0.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_stove"]
+size = Vector3(0.6, 0.55, 0.6)
 
 [node name="Stove" type="Node3D"]
 
@@ -64,3 +70,35 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0.22, 0.22)
 radius = 0.025
 height = 0.02
 material = SubResource("StandardMaterial3D_knob")
+
+[node name="Flame" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+visible = false
+light_color = Color(1, 0.55, 0.25, 1)
+light_energy = 2.4
+omni_range = 5.0
+shadow_enabled = true
+
+[node name="FurnaceInteractable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("1_furnace")
+flame_light_path = NodePath("../Flame")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FurnaceInteractable"]
+shape = SubResource("BoxShape3D_stove")
+
+[node name="CookInteractable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_cook")
+flame_light_path = NodePath("../Flame")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CookInteractable"]
+shape = SubResource("BoxShape3D_stove")

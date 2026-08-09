@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ObjectiveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/objective_data.gd" id="1_objective"]
+
+[resource]
+script = ExtResource("1_objective")
+id = "weather_the_storm"
+title = "Weather the storm"
+description = "You should've called this in. You can't — not until the storm breaks. Stay tent-side. Keep the fire. Survive the night. Tell them about the arm when the roads open."
+required_count = 1
+hidden = false
+unlocks = PackedStringArray()
+intro_hint = "Stay inside. Wait the storm out."
+intro_hint_duration = 5.0

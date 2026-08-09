@@ -1,4 +1,6 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/pickup_interactable.gd" id="1_pickup"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cork"]
 albedo_color = Color(0.55, 0.38, 0.22, 1)
@@ -7,6 +9,9 @@ roughness = 0.9
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_blank"]
 albedo_color = Color(0.22, 0.28, 0.2, 1)
 roughness = 0.55
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_interact"]
+size = Vector3(0.45, 1.4, 0.8)
 
 [node name="FishingRod" type="Node3D"]
 
@@ -32,3 +37,19 @@ material = SubResource("StandardMaterial3D_blank")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, -1.2)
 radius = 0.01
 material = SubResource("StandardMaterial3D_blank")
+
+[node name="PickupInteractable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.3)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("1_pickup")
+item_id = "fishing_rod"
+display_name = "Fishing Rod"
+prompt_verb = "Take"
+visual_path = NodePath("..")
+free_parent_on_pickup = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickupInteractable"]
+shape = SubResource("BoxShape3D_interact")

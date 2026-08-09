@@ -14,3 +14,8 @@ extends Resource
 @export var hidden: bool = false
 ## Optional objective ids unlocked when this one completes.
 @export var unlocks: PackedStringArray = PackedStringArray()
+## Short HUD tip shown once when this objective is added.
+@export_multiline var intro_hint: String = ""
+@export var intro_hint_duration: float = 4.5
+## If set, `intro_hint` is skipped when the player already has this item id.
+@export var intro_hint_unless_item: String = ""

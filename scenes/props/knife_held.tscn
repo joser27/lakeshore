@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_blade"]
+albedo_color = Color(0.62, 0.64, 0.68, 1)
+metallic = 0.85
+roughness = 0.28
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grip"]
+albedo_color = Color(0.18, 0.14, 0.1, 1)
+roughness = 0.9
+
+[node name="KnifeHeld" type="Node3D"]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0.04, -0.06, 0.08)
+
+[node name="Grip" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.02)
+size = Vector3(0.035, 0.045, 0.12)
+material = SubResource("StandardMaterial3D_grip")
+
+[node name="Blade" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, -0.1)
+size = Vector3(0.012, 0.028, 0.16)
+material = SubResource("StandardMaterial3D_blade")

@@ -1,0 +1,69 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/firewood_chop_interactable.gd" id="1_chop"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bark"]
+albedo_color = Color(0.22, 0.16, 0.1, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
+albedo_color = Color(0.42, 0.3, 0.18, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cut"]
+albedo_color = Color(0.55, 0.42, 0.28, 1)
+roughness = 0.75
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chop"]
+size = Vector3(1.2, 1.6, 1.2)
+
+[node name="FirewoodSnag" type="Node3D"]
+
+[node name="Trunk" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+use_collision = true
+radius = 0.22
+height = 2.8
+material = SubResource("StandardMaterial3D_bark")
+
+[node name="LimbHigh" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0.55, 0.7, 0.45, -0.75, 0.66, 0, -0.35, -0.27, 0.9, 0.35, 2.2, -0.1)
+radius = 0.07
+height = 1.4
+material = SubResource("StandardMaterial3D_bark")
+
+[node name="LimbLow" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0.2, -0.3, 0.93, 0.85, 0.5, -0.05, -0.48, 0.81, 0.35, -0.4, 1.1, 0.15)
+radius = 0.06
+height = 1.1
+material = SubResource("StandardMaterial3D_bark")
+
+[node name="WedgedWood" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.85, 0.35)
+
+[node name="LogA" type="CSGCylinder3D" parent="WedgedWood"]
+transform = Transform3D(0.15, 0.7, 0.7, -0.55, 0.65, -0.52, -0.82, -0.3, 0.48, 0, 0, 0)
+radius = 0.09
+height = 0.95
+material = SubResource("StandardMaterial3D_wood")
+
+[node name="LogB" type="CSGCylinder3D" parent="WedgedWood"]
+transform = Transform3D(-0.2, 0.55, 0.81, -0.7, 0.5, -0.5, -0.68, -0.67, 0.3, 0.08, 0.12, 0.05)
+radius = 0.075
+height = 0.8
+material = SubResource("StandardMaterial3D_cut")
+
+[node name="ChopInteractable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.9, 0.35)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("1_chop")
+reward_item_id = "firewood"
+advances_objective = "get_firewood"
+branch_visual_path = NodePath("../WedgedWood")
+hold_seconds = 3.2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ChopInteractable"]
+shape = SubResource("BoxShape3D_chop")

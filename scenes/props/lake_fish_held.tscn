@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fish"]
+albedo_color = Color(0.28, 0.34, 0.32, 1)
+roughness = 0.45
+metallic = 0.15
+
+[node name="LakeFishHeld" type="Node3D"]
+transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, 0.02, -0.03, 0.06)
+
+[node name="Body" type="CSGSphere3D" parent="."]
+transform = Transform3D(1.4, 0, 0, 0, 0.55, 0, 0, 0, 0.7, 0, 0, 0)
+radius = 0.1
+material = SubResource("StandardMaterial3D_fish")
+
+[node name="Tail" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.14)
+size = Vector3(0.02, 0.1, 0.08)
+material = SubResource("StandardMaterial3D_fish")

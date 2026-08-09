@@ -43,7 +43,20 @@ func add(objective_or_id: Variant) -> ObjectiveData:
 	active.append(objective)
 	_progress[objective.id] = 0
 	EventBus.objective_added.emit(objective)
+	_emit_intro_hint(objective)
 	return objective
+
+
+func _emit_intro_hint(objective: ObjectiveData) -> void:
+	if objective.intro_hint.is_empty():
+		return
+	if not objective.intro_hint_unless_item.is_empty():
+		var player := get_tree().get_first_node_in_group("player")
+		if player:
+			var inventory := player.get_node_or_null("Inventory") as Inventory
+			if inventory and inventory.has_item(objective.intro_hint_unless_item):
+				return
+	EventBus.hint_requested.emit(objective.intro_hint, objective.intro_hint_duration)
 
 
 func advance(objective_or_id: Variant, amount: int = 1) -> void:
@@ -71,6 +84,11 @@ func complete(objective_or_id: Variant) -> void:
 
 func is_completed(id: String) -> bool:
 	return completed.has(id)
+
+
+func is_active(id: String) -> bool:
+	var objective := get_objective(id)
+	return objective != null and active.has(objective)
 
 
 func get_progress(id: String) -> int:

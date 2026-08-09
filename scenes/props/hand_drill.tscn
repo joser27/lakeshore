@@ -1,0 +1,58 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/pickup_interactable.gd" id="1_pickup"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_metal"]
+albedo_color = Color(0.42, 0.44, 0.48, 1)
+metallic = 0.75
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grip"]
+albedo_color = Color(0.2, 0.22, 0.18, 1)
+roughness = 0.85
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_interact"]
+size = Vector3(0.55, 1.2, 0.35)
+
+[node name="HandDrill" type="Node3D"]
+
+[node name="Shaft" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+radius = 0.025
+height = 1.0
+material = SubResource("StandardMaterial3D_metal")
+
+[node name="Handle" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 1.05, 0)
+radius = 0.028
+height = 0.42
+material = SubResource("StandardMaterial3D_grip")
+
+[node name="Collar" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+radius = 0.045
+height = 0.06
+material = SubResource("StandardMaterial3D_metal")
+
+[node name="Bit" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+radius = 0.07
+height = 0.08
+sides = 8
+material = SubResource("StandardMaterial3D_metal")
+
+[node name="PickupInteractable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("1_pickup")
+item_id = "hand_drill"
+display_name = "Hand Drill"
+prompt_verb = "Take"
+visual_path = NodePath("..")
+free_parent_on_pickup = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickupInteractable"]
+shape = SubResource("BoxShape3D_interact")

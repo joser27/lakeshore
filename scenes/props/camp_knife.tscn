@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/pickup_interactable.gd" id="1_pickup"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_blade"]
+albedo_color = Color(0.62, 0.64, 0.68, 1)
+metallic = 0.85
+roughness = 0.28
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grip"]
+albedo_color = Color(0.18, 0.14, 0.1, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_interact"]
+size = Vector3(0.35, 0.2, 0.45)
+
+[node name="CampKnife" type="Node3D"]
+
+[node name="Grip" type="CSGBox3D" parent="."]
+transform = Transform3D(0.92, 0, 0.39, 0, 1, 0, -0.39, 0, 0.92, 0, 0.04, 0)
+size = Vector3(0.04, 0.05, 0.13)
+material = SubResource("StandardMaterial3D_grip")
+
+[node name="Blade" type="CSGBox3D" parent="."]
+transform = Transform3D(0.92, 0, 0.39, 0, 1, 0, -0.39, 0, 0.92, 0.02, 0.045, -0.12)
+size = Vector3(0.014, 0.03, 0.18)
+material = SubResource("StandardMaterial3D_blade")
+
+[node name="PickupInteractable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.04)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("1_pickup")
+item_id = "knife"
+display_name = "Camping Knife"
+prompt_verb = "Take"
+visual_path = NodePath("..")
+free_parent_on_pickup = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickupInteractable"]
+shape = SubResource("BoxShape3D_interact")

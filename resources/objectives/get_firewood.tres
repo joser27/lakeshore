@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ObjectiveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/objective_data.gd" id="1_objective"]
+
+[resource]
+script = ExtResource("1_objective")
+id = "get_firewood"
+title = "Gather firewood"
+description = "Dead wood is jammed in a snag out past camp. Bring the camping knife — you'll need it to cut some free for the stove."
+required_count = 1
+hidden = false
+unlocks = PackedStringArray("feed_stove")
+intro_hint = "Take the camping knife before you leave camp."
+intro_hint_duration = 5.0
+intro_hint_unless_item = "knife"

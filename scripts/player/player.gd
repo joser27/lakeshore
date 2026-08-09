@@ -6,8 +6,8 @@ extends CharacterBody3D
 signal landed(fall_speed: float)
 
 @export_group("Movement")
-@export var walk_speed := 2.6
-@export var sprint_speed := 4.6
+@export var walk_speed := 2.6 #2.6 default
+@export var sprint_speed := 20.6
 @export var crouch_speed := 1.35
 @export var acceleration := 12.0
 @export var air_acceleration := 3.0
@@ -84,6 +84,57 @@ func _unhandled_input(event: InputEvent) -> void:
 		head.rotation.x = clampf(head.rotation.x, deg_to_rad(min_pitch), deg_to_rad(max_pitch))
 	elif event.is_action_pressed("jump") and can_jump and is_on_floor() and not is_crouching:
 		velocity.y = jump_velocity
+	elif event.is_action_pressed("drop"):
+		_try_drop_held()
+		get_viewport().set_input_as_handled()
+
+
+func _try_drop_held() -> void:
+	var inventory := get_node_or_null("Inventory") as Inventory
+	if inventory == null:
+		return
+	var items := inventory.drop_all_held_items()
+	if items.is_empty():
+		return
+	var parent := get_tree().current_scene
+	if parent == null:
+		for item in items:
+			inventory.add_item(item, 1)
+		return
+
+	var forward := -global_transform.basis.z
+	forward.y = 0.0
+	if forward.length_squared() < 0.001:
+		forward = Vector3.FORWARD
+	else:
+		forward = forward.normalized()
+	var right := global_transform.basis.x
+	right.y = 0.0
+	if right.length_squared() > 0.001:
+		right = right.normalized()
+	else:
+		right = Vector3.RIGHT
+
+	var names: PackedStringArray = PackedStringArray()
+	for i in items.size():
+		var item := items[i]
+		var prop := item.pickup_scene.instantiate() as Node3D
+		if prop == null:
+			inventory.add_item(item, 1)
+			continue
+		parent.add_child(prop)
+		# Fan drops slightly so knife + firewood don't stack in one spot.
+		var side := right * (0.2 if i == 0 else -0.2) if items.size() > 1 else Vector3.ZERO
+		prop.global_position = global_position + forward * 0.85 + side + Vector3.UP * 0.05
+		prop.rotation.y = rotation.y
+		names.append(item.display_name)
+
+	if names.is_empty():
+		return
+	if names.size() == 1:
+		EventBus.hint_requested.emit("Dropped %s" % names[0], 1.8)
+	else:
+		EventBus.hint_requested.emit("Dropped %s" % ", ".join(names), 2.0)
 
 
 func _physics_process(delta: float) -> void:

@@ -1,6 +1,9 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/objective_compass.tscn" id="2_compass"]
+[ext_resource type="PackedScene" path="res://scenes/ui/fishing_minigame.tscn" id="3_fish"]
+[ext_resource type="PackedScene" path="res://scenes/ui/cooking_minigame.tscn" id="4_cook"]
 
 [node name="HUD" type="Control"]
 anchors_preset = 15
@@ -10,6 +13,12 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_hud")
+
+[node name="ObjectiveCompass" parent="." instance=ExtResource("2_compass")]
+
+[node name="FishingMinigame" parent="." instance=ExtResource("3_fish")]
+
+[node name="CookingMinigame" parent="." instance=ExtResource("4_cook")]
 
 [node name="Crosshair" type="Control" parent="."]
 anchors_preset = 8

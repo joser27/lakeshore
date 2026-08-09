@@ -1,0 +1,64 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/radio_interactable.gd" id="1_radio"]
+[ext_resource type="AudioStream" uid="uid://c43t4pst62xf1" path="res://assets/audio/sfx/radio-am-interference.wav" id="2_static"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_case"]
+albedo_color = Color(0.22, 0.2, 0.18, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_speaker"]
+albedo_color = Color(0.12, 0.12, 0.13, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dial"]
+albedo_color = Color(0.75, 0.62, 0.35, 1)
+metallic = 0.6
+roughness = 0.35
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_radio"]
+size = Vector3(0.5, 0.35, 0.28)
+
+[node name="Radio" type="Node3D"]
+
+[node name="Case" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+size = Vector3(0.42, 0.26, 0.2)
+material = SubResource("StandardMaterial3D_case")
+
+[node name="SpeakerGrill" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.12, 0.15, 0.11)
+radius = 0.07
+height = 0.02
+material = SubResource("StandardMaterial3D_speaker")
+
+[node name="Dial" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.12, 0.16, 0.11)
+radius = 0.035
+height = 0.025
+material = SubResource("StandardMaterial3D_dial")
+
+[node name="Handle" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+size = Vector3(0.28, 0.02, 0.04)
+material = SubResource("StandardMaterial3D_case")
+
+[node name="Speaker" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+bus = &"Voice"
+max_distance = 18.0
+
+[node name="RadioInteractable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("1_radio")
+music_stream = ExtResource("2_static")
+music_seconds = 3.0
+subtitle_lines = PackedStringArray("(The song cuts mid-chorus. A dry station ID bleeds through.)", "KNRN Night Desk. We interrupt with an update on the Dawson disappearance.", "Authorities say the suspect — Elias Crowe — has not been seen in the city since Tuesday.", "Last confirmed sighting placed him heading north, into the snow woods past County Road 17.", "Crowe is considered armed and extremely dangerous.", "Residents near the frozen lakes are advised to stay indoors after dark.", "Do not approach strangers asking for shelter, fuel, or a ride.", "Lock your doors. Keep your lights low. If you see anything — call the county line.", "(Static swells. The music never comes back.)")
+subtitle_durations = PackedFloat32Array(3.5, 4.5, 5.0, 5.5, 3.5, 4.5, 4.5, 5.0, 3.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RadioInteractable"]
+shape = SubResource("BoxShape3D_radio")

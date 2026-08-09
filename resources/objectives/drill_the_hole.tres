@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ObjectiveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/objective_data.gd" id="1_objective"]
+
+[resource]
+script = ExtResource("1_objective")
+id = "drill_the_hole"
+title = "Drill a hole in the ice"
+description = "Take the hand drill and cut a fishing hole where the shore is marked."
+required_count = 1
+hidden = false
+unlocks = PackedStringArray("listen_to_radio")

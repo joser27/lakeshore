@@ -31,10 +31,12 @@ var _is_transitioning := false
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build_ui_layer()
-	# A level launched directly with F6 should behave like normal gameplay.
+	# A level launched directly with F6 should behave like a fresh run.
 	await get_tree().process_frame
 	var scene := get_tree().current_scene
 	if scene and scene.scene_file_path != MAIN_MENU_SCENE:
+		flags.clear()
+		Objectives.clear()
 		current_level_path = scene.scene_file_path
 		set_state(State.PLAYING)
 	else:

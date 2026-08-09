@@ -41,6 +41,10 @@ signal objective_added(objective: Resource)
 signal objective_completed(objective: Resource)
 signal objective_progress_changed(objective: Resource, current: int, required: int)
 
+# --- Fishing ---
+signal fishing_session_started()
+signal fishing_session_ended(success: bool)
+
 # --- Persistence / settings ---
 signal save_completed(slot: int)
 signal load_completed(slot: int)

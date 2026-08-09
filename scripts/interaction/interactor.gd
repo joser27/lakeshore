@@ -33,6 +33,8 @@ func _physics_process(delta: float) -> void:
 
 	if current == null:
 		_cancel_hold()
+		if Input.is_action_just_pressed("interact"):
+			_try_eat_held()
 		return
 
 	if Input.is_action_just_pressed("interact"):
@@ -49,6 +51,61 @@ func _physics_process(delta: float) -> void:
 			_cancel_hold()
 	elif _holding:
 		_cancel_hold()
+
+
+## Click / E with nothing targeted: bite whatever edible is in a hand.
+func _try_eat_held() -> void:
+	var player := get_player()
+	if player == null:
+		return
+	var inventory := player.get_node_or_null("Inventory") as Inventory
+	if inventory == null or inventory.find_edible_hand().is_empty():
+		return
+
+	var result := inventory.try_bite()
+	if not bool(result.get("ok", false)):
+		if str(result.get("reason", "")) == "cooldown":
+			EventBus.hint_requested.emit("Chewing…", 1.2)
+		return
+
+	var item: ItemData = result.get("item")
+	var finished := bool(result.get("finished", false))
+	var left := int(result.get("bites_left", 0))
+
+	if finished:
+		var line := _finished_line(item)
+		EventBus.subtitle_requested.emit(line, 3.5)
+		if item and item.id == "cooked_fish":
+			GameManager.set_flag("ate_first_fish")
+		EventBus.hint_requested.emit("", 0.0)
+	else:
+		var line := item.bite_subtitle if item and not item.bite_subtitle.is_empty() else _default_bite_line(left)
+		EventBus.subtitle_requested.emit(line, 2.2)
+		EventBus.hint_requested.emit("Eat — %d more" % left, 2.0)
+
+
+func _finished_line(item: ItemData) -> String:
+	if item and item.id == "cooked_fish":
+		match str(GameManager.get_flag("dinner_quality", "")):
+			"burnt":
+				return "Tastes like ash. Still eating it. Calories are calories."
+			"raw":
+				return "Chewy. Cold. Whatever — it's food and I'm starving."
+			_:
+				return "God. Hot. Greasy. Better than the alternative."
+	if item and not item.finished_subtitle.is_empty():
+		return item.finished_subtitle
+	return "That's the last of it."
+
+
+func _default_bite_line(bites_left: int) -> String:
+	match bites_left:
+		2:
+			return "Hot. Greasy. Real food."
+		1:
+			return "Keep going — almost done."
+		_:
+			return "Another bite."
 
 
 func _cancel_hold() -> void:

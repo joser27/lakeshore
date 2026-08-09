@@ -1,8 +1,11 @@
 class_name PickupInteractable
 extends Interactable
 ## Collectable world item. Removes its own visual once taken.
+## Prefer `item_id` over embedding ItemData resources — that avoids circular
+## loads with ItemData.pickup_scene (tres → tscn → tres).
 
 @export var item: ItemData
+@export var item_id := ""
 @export var quantity := 1
 ## Node hidden/freed on pickup. Defaults to the parent prop.
 @export var visual_path: NodePath = NodePath("..")
@@ -18,8 +21,17 @@ func _ready() -> void:
 	add_to_group("persistent")
 	one_shot = true
 	prompt_verb = "Take"
+	_resolve_item()
 	if item and display_name == "Object":
 		display_name = item.display_name
+
+
+func _resolve_item() -> void:
+	if item != null:
+		return
+	if item_id.is_empty():
+		return
+	item = ItemDatabase.get_item(item_id)
 
 
 func can_interact(interactor: Node) -> bool:
@@ -27,6 +39,10 @@ func can_interact(interactor: Node) -> bool:
 
 
 func _perform(interactor: Node) -> void:
+	_resolve_item()
+	if item == null:
+		push_warning("PickupInteractable: no item for '%s'" % item_id)
+		return
 	var inventory := _find_inventory(interactor)
 	if inventory == null:
 		push_warning("PickupInteractable: no Inventory found on %s" % interactor)

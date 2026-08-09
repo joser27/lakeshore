@@ -1,40 +1,40 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene format=3 uid="uid://bb5mw70dj7gpo"]
 
-[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
-[ext_resource type="Script" path="res://scripts/interaction/interactor.gd" id="2_interactor"]
-[ext_resource type="Script" path="res://scripts/player/flashlight.gd" id="3_flashlight"]
-[ext_resource type="Script" path="res://scripts/player/footstep_component.gd" id="4_footsteps"]
-[ext_resource type="Script" path="res://scripts/items/inventory.gd" id="5_inventory"]
+[ext_resource type="Script" uid="uid://crk112tdyprp0" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://cs7gx0spkj5bn" path="res://scripts/interaction/interactor.gd" id="2_interactor"]
+[ext_resource type="Script" uid="uid://c6vnqljocp7cx" path="res://scripts/player/flashlight.gd" id="3_flashlight"]
+[ext_resource type="Script" uid="uid://dkp3hs7vmrgil" path="res://scripts/player/footstep_component.gd" id="4_footsteps"]
+[ext_resource type="Script" uid="uid://dibkjuxhmd4x3" path="res://scripts/items/inventory.gd" id="5_inventory"]
+[ext_resource type="Script" uid="uid://dx0tyu5kckjkq" path="res://scripts/player/surface_sound_set.gd" id="6_qek5x"]
 [ext_resource type="Resource" path="res://resources/surfaces/snow.tres" id="6_snow"]
+[ext_resource type="PackedScene" uid="uid://bdxp2svy3wgu" path="res://scenes/player/fps_arms.tscn" id="7_arms"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.35
 height = 1.8
 
-[node name="Player" type="CharacterBody3D" groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=891804456 groups=["player"]]
 collision_layer = 2
 collision_mask = 25
 script = ExtResource("1_player")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1370576330]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_body")
 
-[node name="Head" type="Node3D" parent="."]
+[node name="Head" type="Node3D" parent="." unique_id=442388790]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 
-[node name="Camera3D" type="Camera3D" parent="Head"]
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1025708148]
 current = true
-fov = 75.0
-near = 0.05
 far = 500.0
 
-[node name="Interactor" type="RayCast3D" parent="Head/Camera3D"]
+[node name="Interactor" type="RayCast3D" parent="Head/Camera3D" unique_id=432184266]
 target_position = Vector3(0, 0, -2.6)
 collide_with_areas = true
 script = ExtResource("2_interactor")
 
-[node name="Flashlight" type="SpotLight3D" parent="Head/Camera3D"]
+[node name="Flashlight" type="SpotLight3D" parent="Head/Camera3D" unique_id=1495064878]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.15, 0)
 visible = false
 light_color = Color(1, 0.960784, 0.898039, 1)
@@ -45,20 +45,20 @@ spot_angle = 32.0
 spot_angle_attenuation = 1.5
 script = ExtResource("3_flashlight")
 
-[node name="CeilingCheck" type="RayCast3D" parent="."]
+[node name="HeldItemView" parent="Head/Camera3D" unique_id=1524733295 instance=ExtResource("7_arms")]
+
+[node name="CeilingCheck" type="RayCast3D" parent="." unique_id=263462987]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 target_position = Vector3(0, 1.55, 0)
-collision_mask = 1
 
-[node name="Footsteps" type="Node3D" parent="."]
+[node name="Footsteps" type="Node3D" parent="." unique_id=468115400]
 script = ExtResource("4_footsteps")
+sound_sets = Array[ExtResource("6_qek5x")]([ExtResource("6_snow")])
 default_surface = "snow"
-sound_sets = Array[SurfaceSoundSet]([ExtResource("6_snow")])
 
-[node name="GroundRay" type="RayCast3D" parent="Footsteps"]
+[node name="GroundRay" type="RayCast3D" parent="Footsteps" unique_id=600727185]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 target_position = Vector3(0, -1.2, 0)
-collision_mask = 1
 
-[node name="Inventory" type="Node" parent="."]
+[node name="Inventory" type="Node" parent="." unique_id=1221788718]
 script = ExtResource("5_inventory")

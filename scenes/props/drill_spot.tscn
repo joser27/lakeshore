@@ -1,0 +1,47 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/drill_spot_interactable.gd" id="1_drill"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mark"]
+transparency = 1
+albedo_color = Color(0.75, 0.55, 0.25, 0.55)
+roughness = 1.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_spot"]
+height = 1.2
+radius = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ring"]
+transparency = 1
+albedo_color = Color(0.55, 0.62, 0.7, 0.35)
+roughness = 0.9
+
+[node name="DrillSpot" type="Node3D"]
+
+[node name="Marker" type="Node3D" parent="." groups=["drill_marker"]]
+
+[node name="Paint" type="CSGCylinder3D" parent="Marker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+radius = 0.7
+height = 0.02
+sides = 20
+material = SubResource("StandardMaterial3D_mark")
+
+[node name="Ring" type="CSGTorus3D" parent="Marker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+inner_radius = 0.55
+outer_radius = 0.72
+ring_sides = 16
+sides = 12
+material = SubResource("StandardMaterial3D_ring")
+
+[node name="DrillSpotInteractable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("1_drill")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DrillSpotInteractable"]
+shape = SubResource("CylinderShape3D_spot")

@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/pickup_interactable.gd" id="1_pickup"]
+[ext_resource type="ArrayMesh" uid="uid://b61pc5cm0vwmp" path="res://assets/models/characters/game-ready-arm-model/source/armLow.obj" id="2_arm"]
+[ext_resource type="Texture2D" uid="uid://bu1w7xkvigv2o" path="res://assets/models/characters/game-ready-arm-model/textures/armLow_DefaultMaterial_AlbedoTransparency.png" id="3_albedo"]
+[ext_resource type="Texture2D" uid="uid://yi1vegdi0lmi" path="res://assets/models/characters/game-ready-arm-model/textures/armLow_DefaultMaterial_Normal.png" id="4_normal"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dead"]
+albedo_color = Color(0.72, 0.78, 0.82, 1)
+albedo_texture = ExtResource("3_albedo")
+metallic = 0.05
+roughness = 0.85
+normal_enabled = true
+normal_texture = ExtResource("4_normal")
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_arm"]
+size = Vector3(0.7, 0.35, 1.0)
+
+[node name="SeveredArm" type="Node3D"]
+
+[node name="ArmMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0022, 0, 0, 0, -0.0004, 0.00215, 0, -0.00215, -0.0004, 0, 0.12, 0)
+mesh = ExtResource("2_arm")
+surface_material_override/0 = SubResource("StandardMaterial3D_dead")
+
+[node name="PickupInteractable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("1_pickup")
+item_id = "severed_arm"
+display_name = "Severed Arm"
+prompt_verb = "Take"
+visual_path = NodePath("..")
+free_parent_on_pickup = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickupInteractable"]
+shape = SubResource("BoxShape3D_arm")
